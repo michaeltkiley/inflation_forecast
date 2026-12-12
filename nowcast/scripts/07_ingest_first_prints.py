@@ -5,6 +5,7 @@
 --force refetches. Needs FRED_API_KEY.  Usage: python scripts/07_ingest_first_prints.py [--start 2018-01]"""
 import argparse
 import os
+import random
 import time
 
 import pandas as pd
@@ -14,14 +15,27 @@ from lib_common import connect, load_env
 
 URL = 'https://api.stlouisfed.org/fred/series/observations'
 SERIES = ['PCEPI', 'PCEPILFE']
+RETRIES = 5
+BACKOFF = 30
 
 
 def obs(sid, **kw):
-    time.sleep(0.6)                                     # FRED allows 120 requests a minute
-    r = requests.get(URL, params=dict(series_id=sid, api_key=os.environ['FRED_API_KEY'], file_type='json', **kw), timeout=60)
-    if r.status_code != 200:                            # never print r.url: it contains the API key
-        raise SystemExit(f'ALFRED request failed for {sid}: HTTP {r.status_code}')
-    return r.json()['observations']
+    params = dict(series_id=sid, api_key=os.environ['FRED_API_KEY'], file_type='json', **kw)
+    problem = ''
+    for attempt in range(RETRIES):
+        time.sleep(0.6)                                 # FRED allows 120 requests a minute
+        try:
+            r = requests.get(URL, params=params, timeout=60)
+            if r.status_code == 200:
+                return r.json()['observations']
+            problem = f'HTTP {r.status_code}'           # never print r.url: it contains the API key
+            if r.status_code < 500 and r.status_code != 429:
+                break                                   # a client error will not fix itself
+        except requests.RequestException as e:
+            problem = type(e).__name__
+        if attempt < RETRIES - 1:
+            time.sleep(BACKOFF * 2 ** attempt + random.random() * 5)   # 30s, 60s, 120s, 240s: rides out a short ALFRED outage
+    raise SystemExit(f'ALFRED request failed for {sid}: {problem}')
 
 
 def main():
