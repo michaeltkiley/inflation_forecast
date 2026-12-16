@@ -21,7 +21,7 @@ STAGES = [('00_restore_history.py', True), ('01a_ingest_bea.py', True), ('01b_in
           ('06_nowcast_daily.py', True), ('19_archive_vintages.py', False), ('21_build_site.py', False), ('22_check_site.py', False)]
 # Newest observation allowed to be this many days old before a source is called stale. Monthly series are dated the 1st of their month and published after the month
 # ends (CPI/PPI ~2 weeks, unemployment ~1 week, BEA PCE ~4 weeks), so a current monthly series can be ~75-90 days old by its date just before the next release.
-MAX_AGE = {'BEA PCE prices (U20404)': 95, 'BLS CPI': 80, 'BLS PPI/import': 80, 'market (weekly gasoline)': 10, 'market (daily oil)': 7, 'unemployment rate': 70, 'first prints': 95, 'Cleveland Fed benchmark': 5}
+MAX_AGE = {'BEA PCE prices (U20404)': 95, 'BLS CPI': 80, 'BLS PPI/import': 80, 'market (weekly gasoline)': 10, 'market (daily oil)': 10, 'unemployment rate': 70, 'first prints': 95, 'Cleveland Fed benchmark': 5}
 
 
 RAW_KEEP_DAYS = 14
