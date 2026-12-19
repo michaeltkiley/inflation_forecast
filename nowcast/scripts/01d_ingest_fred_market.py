@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ingest daily/weekly market series from FRED's public CSV endpoint (no key; latest vintage only) into DuckDB table `market_data`
+"""Ingest daily/weekly market series from FRED (keyed API when FRED_API_KEY is set, else the public CSV endpoint; latest vintage only) into DuckDB table `market_data`
 (series_id, date, value, vintage): GASREGW (weekly US regular gasoline retail price, EIA), DCOILWTICO (daily WTI), DCOILBRENTEU (daily Brent), DHHNGSP (daily Henry Hub natural gas), DJFUELUSGULF (daily Gulf Coast jet fuel), SP500 and NASDAQCOM (daily), DTWEXBGS (daily broad dollar), T10YIE (daily 10y breakeven), UNRATE (monthly).
 Skips if today's vintage exists; --force re-pulls.  Usage: python scripts/01d_ingest_fred_market.py [--force]"""
 import argparse
@@ -8,10 +8,9 @@ from datetime import date
 
 import pandas as pd
 
-from lib_common import connect, fetch, user_agent, vintage_done, drop_other_vintages
+from lib_common import connect, fetch_fred, user_agent, vintage_done, drop_other_vintages
 
 SERIES = ['GASREGW', 'DCOILWTICO', 'DCOILBRENTEU', 'DHHNGSP', 'DJFUELUSGULF', 'SP500', 'NASDAQCOM', 'DTWEXBGS', 'T10YIE', 'UNRATE']
-URL = 'https://fred.stlouisfed.org/graph/fredgraph.csv?id='
 
 
 def main():
@@ -25,7 +24,7 @@ def main():
         return
     parts = []
     for sid in SERIES:
-        p = fetch(URL + sid, f'fred_{sid}.csv', user_agent(), a.force)
+        p = fetch_fred(sid, user_agent(), a.force)
         d = pd.read_csv(p)
         d.columns = ['date', 'value']
         d['value'] = pd.to_numeric(d.value, errors='coerce')

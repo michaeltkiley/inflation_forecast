@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Pull raw FRED series for the Bayesian Phillips curve into data/fred.duckdb.
 
-Uses FRED's public fredgraph.csv endpoint (no API key required), latest
-revised vintage only -- matching ../output_gap's choice.
+Uses FRED's keyed API when FRED_API_KEY is set, else (or if the API fails)
+the public fredgraph.csv endpoint; latest revised vintage only -- matching
+../output_gap's choice.
 
 CPILFESL: CPI for All Urban Consumers, Less Food and Energy (core CPI),
   SA, monthly index -- the same measure the original paper's own code
@@ -23,6 +24,7 @@ JCXFEMD: FOMC Summary of Economic Projections, median core PCE inflation
 import argparse
 import csv
 import io
+import os
 import sys
 from pathlib import Path
 
@@ -40,10 +42,28 @@ FRED_SERIES = {
 }
 
 FRED_CSV_URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}"
+FRED_API_URL = "https://api.stlouisfed.org/fred/series/observations"
+
+
+def fetch_series_api(series_id: str, key: str) -> list[tuple[str, float]]:
+    resp = requests.get(FRED_API_URL, timeout=60, params=dict(
+        series_id=series_id, api_key=key, file_type="json"))
+    resp.raise_for_status()
+    return [(o["date"], float(o["value"])) for o in resp.json()["observations"]
+            if o["value"] not in (".", "")]
 
 
 def fetch_series(series_id: str) -> list[tuple[str, float]]:
-    resp = requests.get(FRED_CSV_URL.format(series_id=series_id), timeout=30)
+    key = os.environ.get("FRED_API_KEY", "").strip()
+    if key:
+        try:
+            return fetch_series_api(series_id, key)
+        except Exception as e:  # message without the URL, which holds the key
+            code = getattr(getattr(e, "response", None), "status_code", None)
+            print(f"FRED API failed for {series_id} ({code or type(e).__name__}); "
+                  "trying fredgraph.csv", file=sys.stderr)
+    resp = requests.get(FRED_CSV_URL.format(series_id=series_id), timeout=30,
+                        headers={"User-Agent": "Mozilla/5.0"})
     resp.raise_for_status()
     reader = csv.reader(io.StringIO(resp.text))
     header = next(reader)

@@ -30,6 +30,8 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Download data, estimate, forecast and build the dashboard
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
         run: |
           set -e
           for s in 00_ingest_fred 01_build_observables 02_estimate 03_forecast \
