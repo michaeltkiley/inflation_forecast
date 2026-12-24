@@ -3,7 +3,7 @@
   00 restore the nowcast run history from the archive into a fresh database (GitHub Actions),
   01a BEA PCE detail, 01b BLS CPI, 01c PPI/import prices, 01d market data, 01e CPI weights (all required: a failure stops the run),
   07 BEA first prints from ALFRED and 20 Cleveland Fed benchmark (both optional: a failure is reported but does not stop the nowcast), 06 nowcast (required), 19 vintage archive of the day's inputs (optional
-  so it cannot lose a result, but a failure makes the run exit 1), 21 rebuild of the public dashboard docs/index.html and 22 a headless-browser check of it (both optional).
+  so it cannot lose a result, but a failure makes the run exit 1), 21 rebuild of the public dashboard docs/index.html, 22 a headless-browser check of it and 23 the summary record docs/data/summary.json (all optional).
 Output goes to data/logs/<date>_daily.log. Ends with a freshness check of the newest observation of each source; exit code 1 if a required stage failed
 or a source is stale (so a scheduler or GitHub workflow can flag it).  Usage: python scripts/daily.py"""
 import subprocess
@@ -18,7 +18,8 @@ from lib_common import DATA, RAW, connect
 HERE = Path(__file__).resolve().parent
 STAGES = [('00_restore_history.py', True), ('01a_ingest_bea.py', True), ('01b_ingest_bls_cpi.py', True), ('01c_ingest_bls_ppi.py', True), ('01d_ingest_fred_market.py', True),
           ('01e_ingest_cpi_weights.py', True), ('07_ingest_first_prints.py', False), ('20_ingest_cleveland.py', False),
-          ('06_nowcast_daily.py', True), ('19_archive_vintages.py', False), ('21_build_site.py', False), ('22_check_site.py', False)]
+          ('06_nowcast_daily.py', True), ('19_archive_vintages.py', False), ('21_build_site.py', False), ('22_check_site.py', False),
+          ('23_write_summary.py', False)]
 # Newest observation allowed to be this many days old before a source is called stale. Monthly series are dated the 1st of their month and published after the month
 # ends (CPI/PPI ~2 weeks, unemployment ~1 week, BEA PCE ~4 weeks), so a current monthly series can be ~75-90 days old by its date just before the next release.
 MAX_AGE = {'BEA PCE prices (U20404)': 95, 'BLS CPI': 80, 'BLS PPI/import': 80, 'market (weekly gasoline)': 10, 'market (daily oil)': 10, 'unemployment rate': 70, 'first prints': 95, 'Cleveland Fed benchmark': 5}
