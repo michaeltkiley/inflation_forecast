@@ -99,12 +99,12 @@ def longer_rates(blob, indexes, through, inputs_id):
                 out.append({'id': f'{meas}_{id}', 'label': f'{label}, {text}', 'value': value, 'unit': unit, 'reference_period': str(last),
                             'target_period': target, 'data_through': through, 'inputs_id': inputs_id, 'source': source, 'provenance': 'as_published'})
         add('12m', '12-month, published', rate12(official, official.index[-1]), 'percent_12m', str(official.index[-1]), 'official')
-        if meas.endswith('pce'):                       # the last year whose fourth quarter is fully published
-            done = official.index[-1].year - (0 if official.index[-1].month == 12 else 1)
-            add('q4q4', 'Q4/Q4, published', q4q4(official, done), 'percent_q4q4', f'{done}Q4', 'official')
         prior = rate12(official, official.index[-1] - 1)
         if prior is not None and out and out[-1]['id'] == f'{meas}_12m':
             out[-1]['previous'] = {'value': prior, 'period': str(official.index[-1] - 1)}
+        if meas.endswith('pce'):                       # the last year whose fourth quarter is fully published
+            done = official.index[-1].year - (0 if official.index[-1].month == 12 else 1)
+            add('q4q4', 'Q4/Q4, published', q4q4(official, done), 'percent_q4q4', f'{done}Q4', 'official')
         for m in x.index[x.index > last]:
             value = rate12(x, m)
             if value is not None:                  # zero adjustment for PCE, where the chaining and official indexes are the same
