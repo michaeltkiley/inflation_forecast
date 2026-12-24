@@ -36,6 +36,7 @@ DB_PATH = REPO_ROOT / "data" / "fred.duckdb"
 
 FRED_SERIES = {
     "CPILFESL": "core_cpi_index",
+    "PCEPILFE": "core_pce_index",
     "UNRATE": "unemployment_rate",
     "MICH": "mich_infl_exp_1yr",
     "JCXFEMD": "sep_median_core_pce",

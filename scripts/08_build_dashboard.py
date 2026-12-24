@@ -196,6 +196,8 @@ def main():
         },
     }
 
+    core_pce = REPO_ROOT / "docs" / "data" / "core_pce_pc.json"
+    data["core_pce"] = json.loads(core_pce.read_text()) if core_pce.exists() else None
     template = TEMPLATE_PATH.read_text()
     html = template.replace("__DASHBOARD_DATA__", json.dumps(data))
     # Nowcast tab: HTML, CSS and JS live in nowcast/site/ (its data, docs/data/nowcast.json, is fetched by the page at load time)

@@ -332,6 +332,18 @@
     <section class="card">
       <div class="card-head">
         <div>
+          <div class="card-title">Q4/Q4 core PCE inflation: the same models, and their average</div>
+          <div class="card-caption" id="pce-caption"></div>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="banner" id="pce-table"></table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <div>
           <div class="card-title">12-month percent change, history and forecast</div>
           <div class="card-caption">Since 2010. Dashed vertical line marks the last actual data point; scenarios diverge from there.</div>
         </div>
@@ -385,6 +397,27 @@ function fmtDateShort(ym) {
 }
 
 document.getElementById("asof").textContent = "Data as of " + DATA.as_of;
+
+// ---- core PCE table ----
+(function () {
+  const c = DATA.core_pce;
+  if (!c) return;
+  const years = Object.keys(c.years);
+  const rmse = (h, k) => c.backtest.find(b => b.horizon === h && b.model === k);
+  const err = k => { const b = rmse("next year", k); return b ? b.rmse.toFixed(2) + " (" + b.rmse_ex_2021_22.toFixed(2) + ")" : ""; };
+  const row = (label, values, k, cls) => "<tr class='" + cls + "'><td>" + label + "</td>" +
+    values.map(v => "<td>" + v.toFixed(1) + "%</td>").join("") + "<td>" + err(k) + "</td></tr>";
+  let html = "<tr><th>Model</th>" + years.map(y => "<th>" + y + "</th>").join("") + "<th>Next-year error*</th></tr>";
+  html += row("<b>Average of the six</b>", years.map(y => c.years[y].average), "average", "");
+  Object.keys(c.labels).forEach(k => { html += row(c.labels[k], years.map(y => c.years[y].models[k]), k, ""); });
+  html += "<tr class='reference'><td>Latest 12-month rate carried forward</td>" + years.map(() => "<td></td>").join("") +
+    "<td>" + err("latest 12-month rate") + "</td></tr>";
+  document.getElementById("pce-table").innerHTML = html;
+  document.getElementById("pce-caption").textContent = "Published data through " + c.published_through + " and the monthly nowcast through " +
+    c.nowcast_through + ", then each model, with unemployment held at " + c.unemployment_held.toFixed(1) + "% and expected inflation at " +
+    c.expected_inflation_held.toFixed(1) + "%. *Root-mean-square error in points of forecasts made each November, 2005 onward, on today’s revised data; " +
+    "in parentheses, excluding 2021–22.";
+})();
 
 // ---- banner table ----
 (function () {
