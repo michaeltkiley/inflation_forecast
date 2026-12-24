@@ -1,0 +1,186 @@
+{
+ "as_of": "2026-12-24",
+ "published_through": "2026-11",
+ "nowcast_through": "2027-01",
+ "unemployment_held": 4.0,
+ "expected_inflation_held": 3.7,
+ "labels": {
+  "w_0.5": "Bayesian, weight on prior 0.5",
+  "w_0.2": "Bayesian, weight on prior 0.2",
+  "w_0.05": "Bayesian, weight on prior 0.05",
+  "w_0": "Bayesian, uninformative prior",
+  "pure": "Expectations (pure)",
+  "hybrid": "Expectations (hybrid)"
+ },
+ "years": {
+  "2026": {
+   "average": 3.377,
+   "low": 3.377,
+   "high": 3.377,
+   "models": {
+    "w_0.5": 3.377,
+    "w_0.2": 3.377,
+    "w_0.05": 3.377,
+    "w_0": 3.377,
+    "pure": 3.377,
+    "hybrid": 3.377
+   }
+  },
+  "2027": {
+   "average": 3.148,
+   "low": 2.808,
+   "high": 3.45,
+   "models": {
+    "w_0.5": 3.45,
+    "w_0.2": 3.257,
+    "w_0.05": 3.165,
+    "w_0": 3.121,
+    "pure": 2.808,
+    "hybrid": 3.084
+   }
+  },
+  "2028": {
+   "average": 2.975,
+   "low": 2.659,
+   "high": 3.576,
+   "models": {
+    "w_0.5": 3.576,
+    "w_0.2": 3.114,
+    "w_0.05": 2.903,
+    "w_0": 2.81,
+    "pure": 2.659,
+    "hybrid": 2.788
+   }
+  }
+ },
+ "backtest": [
+  {
+   "horizon": "next year",
+   "model": "w_0.5",
+   "n": 21,
+   "bias": -0.05949670098001863,
+   "rmse": 0.9778296506361547,
+   "rmse_ex_2021_22": 0.7163502559175051
+  },
+  {
+   "horizon": "next year",
+   "model": "w_0.2",
+   "n": 21,
+   "bias": -0.07323017170488978,
+   "rmse": 0.8779950025943944,
+   "rmse_ex_2021_22": 0.5728371360551685
+  },
+  {
+   "horizon": "next year",
+   "model": "w_0.05",
+   "n": 21,
+   "bias": -0.0696348687070591,
+   "rmse": 0.8623230173529948,
+   "rmse_ex_2021_22": 0.5443314748341487
+  },
+  {
+   "horizon": "next year",
+   "model": "w_0",
+   "n": 21,
+   "bias": -0.13827056085601044,
+   "rmse": 0.839181057448578,
+   "rmse_ex_2021_22": 0.48328255304460477
+  },
+  {
+   "horizon": "next year",
+   "model": "pure",
+   "n": 21,
+   "bias": -0.23327733502063713,
+   "rmse": 0.9396386504185554,
+   "rmse_ex_2021_22": 0.44814862593759214
+  },
+  {
+   "horizon": "next year",
+   "model": "hybrid",
+   "n": 21,
+   "bias": -0.16208052266236408,
+   "rmse": 0.8586477071520757,
+   "rmse_ex_2021_22": 0.4773964720947542
+  },
+  {
+   "horizon": "next year",
+   "model": "average",
+   "n": 21,
+   "bias": -0.12266502665516318,
+   "rmse": 0.8403574767137009,
+   "rmse_ex_2021_22": 0.4713018105526005
+  },
+  {
+   "horizon": "next year",
+   "model": "latest 12-month rate",
+   "n": 21,
+   "bias": -0.03530544295688469,
+   "rmse": 0.9097493971945423,
+   "rmse_ex_2021_22": 0.5742032415514352
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "w_0.5",
+   "n": 21,
+   "bias": 0.04348884189997565,
+   "rmse": 0.5288167592826134,
+   "rmse_ex_2021_22": 0.5299509890451829
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "w_0.2",
+   "n": 21,
+   "bias": 0.050289127704842125,
+   "rmse": 0.4650226443573083,
+   "rmse_ex_2021_22": 0.4549355898901493
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "w_0.05",
+   "n": 21,
+   "bias": 0.05329915947945587,
+   "rmse": 0.43244093788437027,
+   "rmse_ex_2021_22": 0.4082730509811996
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "w_0",
+   "n": 21,
+   "bias": -0.028041923652117568,
+   "rmse": 0.45588784194796794,
+   "rmse_ex_2021_22": 0.35009165059860997
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "pure",
+   "n": 21,
+   "bias": 0.045743442478752255,
+   "rmse": 0.5541454945161154,
+   "rmse_ex_2021_22": 0.4535927375174293
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "hybrid",
+   "n": 21,
+   "bias": 0.051753683449346735,
+   "rmse": 0.4846836079802045,
+   "rmse_ex_2021_22": 0.40660401182689443
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "average",
+   "n": 21,
+   "bias": 0.03608872189337583,
+   "rmse": 0.44880741287762155,
+   "rmse_ex_2021_22": 0.39729253164949574
+  },
+  {
+   "horizon": "current year, from May data",
+   "model": "latest 12-month rate",
+   "n": 21,
+   "bias": -0.017823520708116717,
+   "rmse": 0.5102297660220126,
+   "rmse_ex_2021_22": 0.4426168628663627
+  }
+ ]
+}
