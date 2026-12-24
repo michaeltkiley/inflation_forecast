@@ -99,6 +99,9 @@ def longer_rates(blob, indexes, through, inputs_id):
                 out.append({'id': f'{meas}_{id}', 'label': f'{label}, {text}', 'value': value, 'unit': unit, 'reference_period': str(last),
                             'target_period': target, 'data_through': through, 'inputs_id': inputs_id, 'source': source, 'provenance': 'as_published'})
         add('12m', '12-month, published', rate12(official, official.index[-1]), 'percent_12m', str(official.index[-1]), 'official')
+        prior = rate12(official, official.index[-1] - 1)
+        if prior is not None and out and out[-1]['id'] == f'{meas}_12m':
+            out[-1]['previous'] = {'value': prior, 'period': str(official.index[-1] - 1)}
         for m in x.index[x.index > last]:
             value = rate12(x, m)
             if value is not None:                  # zero adjustment for PCE, where the chaining and official indexes are the same
