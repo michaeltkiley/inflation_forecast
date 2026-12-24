@@ -1,0 +1,247 @@
+{
+ "schema": 1,
+ "tracker": "inflation_forecast",
+ "run_time": "2026-12-24T18:38:43+00:00",
+ "status": "ok",
+ "code_version": null,
+ "measures": [
+  {
+   "id": "core_cpi_12m",
+   "label": "Core CPI inflation, 12-month, published",
+   "value": 2.888098660815608,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-11",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "official",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_cpi_12m_nowcast",
+   "label": "Core CPI inflation, 12-month, nowcast",
+   "value": 2.914694497650183,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_cpi_nowcast",
+   "label": "Core CPI inflation, nowcast",
+   "value": 0.2588,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_pce_12m",
+   "label": "Core PCE inflation, 12-month, published",
+   "value": 3.4130791517159587,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-11",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "official",
+   "provenance": "as_published",
+   "previous": {
+    "value": 3.3200959383478112,
+    "period": "2026-10"
+   }
+  },
+  {
+   "id": "core_pce_12m_nowcast",
+   "label": "Core PCE inflation, 12-month, nowcast",
+   "value": 3.3974786130787082,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_pce_12m_nowcast",
+   "label": "Core PCE inflation, 12-month, nowcast",
+   "value": 3.299888083412128,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2027-01",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_pce_nowcast",
+   "label": "Core PCE inflation, nowcast",
+   "value": 0.3005,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_pce_nowcast",
+   "label": "Core PCE inflation, nowcast",
+   "value": 0.3005,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2027-01",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "core_pce_q4q4_nowcast",
+   "label": "Core PCE inflation, Q4/Q4, nowcast",
+   "value": 3.3769356357558067,
+   "unit": "percent_q4q4",
+   "reference_period": "2026-11",
+   "target_period": "2026Q4",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "cpi_12m",
+   "label": "Headline CPI inflation, 12-month, published",
+   "value": 3.6770105083888227,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-11",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "official",
+   "provenance": "as_published"
+  },
+  {
+   "id": "cpi_12m_nowcast",
+   "label": "Headline CPI inflation, 12-month, nowcast",
+   "value": 3.4304584179266406,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "cpi_nowcast",
+   "label": "Headline CPI inflation, nowcast",
+   "value": 0.0594,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "pce_12m",
+   "label": "Headline PCE inflation, 12-month, published",
+   "value": 3.750244054824492,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-11",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "official",
+   "provenance": "as_published",
+   "previous": {
+    "value": 3.899366147585881,
+    "period": "2026-10"
+   }
+  },
+  {
+   "id": "pce_12m_nowcast",
+   "label": "Headline PCE inflation, 12-month, nowcast",
+   "value": 3.599872761667511,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "pce_12m_nowcast",
+   "label": "Headline PCE inflation, 12-month, nowcast",
+   "value": 3.589432307494933,
+   "unit": "percent_12m",
+   "reference_period": "2026-11",
+   "target_period": "2027-01",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  },
+  {
+   "id": "pce_nowcast",
+   "label": "Headline PCE inflation, nowcast",
+   "value": 0.1748,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2026-12",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published",
+   "components": {
+    "Services ex-housing": 18.0302,
+    "Energy": -10.9271,
+    "Housing": 4.4196,
+    "Goods": 4.3152,
+    "Food": 1.6374
+   }
+  },
+  {
+   "id": "pce_nowcast",
+   "label": "Headline PCE inflation, nowcast",
+   "value": 0.2935,
+   "unit": "percent_mom",
+   "reference_period": "2026-11",
+   "target_period": "2027-01",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published",
+   "components": {
+    "Services ex-housing": 18.0302,
+    "Housing": 4.4196,
+    "Goods": 4.3152,
+    "Food": 1.6374,
+    "Energy": 0.9472
+   }
+  },
+  {
+   "id": "pce_q4q4_nowcast",
+   "label": "Headline PCE inflation, Q4/Q4, nowcast",
+   "value": 3.749568439459794,
+   "unit": "percent_q4q4",
+   "reference_period": "2026-11",
+   "target_period": "2026Q4",
+   "data_through": "2026-12-24",
+   "inputs_id": "f25496e09ac02b40",
+   "source": "model",
+   "provenance": "as_published"
+  }
+ ]
+}
