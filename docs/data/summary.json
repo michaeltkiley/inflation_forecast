@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "tracker": "inflation_forecast",
- "run_time": "2026-12-25T02:49:51+00:00",
+ "run_time": "2026-12-26T02:40:40+00:00",
  "status": "ok",
  "code_version": null,
  "measures": [
@@ -13,7 +13,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-11",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published"
   },
@@ -25,7 +25,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -37,7 +37,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -49,7 +49,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-11",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published",
    "previous": {
@@ -65,7 +65,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -77,7 +77,7 @@
    "reference_period": "2026-11",
    "target_period": "2027-01",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -89,7 +89,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -101,7 +101,7 @@
    "reference_period": "2026-11",
    "target_period": "2027-01",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -113,7 +113,7 @@
    "reference_period": "2026-11",
    "target_period": "2025Q4",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published"
   },
@@ -125,7 +125,7 @@
    "reference_period": "2026-11",
    "target_period": "2026Q4",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -137,7 +137,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-11",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published"
   },
@@ -149,7 +149,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -161,7 +161,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -173,7 +173,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-11",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published",
    "previous": {
@@ -189,7 +189,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -201,7 +201,7 @@
    "reference_period": "2026-11",
    "target_period": "2027-01",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   },
@@ -213,7 +213,7 @@
    "reference_period": "2026-11",
    "target_period": "2026-12",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published",
    "components": {
@@ -232,7 +232,7 @@
    "reference_period": "2026-11",
    "target_period": "2027-01",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published",
    "components": {
@@ -251,7 +251,7 @@
    "reference_period": "2026-11",
    "target_period": "2025Q4",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "official",
    "provenance": "as_published"
   },
@@ -263,7 +263,7 @@
    "reference_period": "2026-11",
    "target_period": "2026Q4",
    "data_through": "2026-12-24",
-   "inputs_id": "8f4da01bf2b61582",
+   "inputs_id": "b8ac8152906ad0cf",
    "source": "model",
    "provenance": "as_published"
   }
