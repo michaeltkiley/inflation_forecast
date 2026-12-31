@@ -1,6 +1,7 @@
 """Shared paths, DuckDB connection and download helper. All state lives in data/nowcast.duckdb; raw downloads are
 kept flat in data/raw/ as YYYYMMDD_<name> so a pull can be re-parsed without hitting the network."""
 import os
+import time
 from datetime import date
 from pathlib import Path
 
@@ -38,13 +39,37 @@ def user_agent(contact_required=False):
     return f'inflation-nowcast/0.1 ({contact})' if contact else 'Mozilla/5.0'
 
 
+RETRY_STATUS = (403, 404, 429)      # plus every 5xx: bea.gov answered a published file with 404 on most requests on 2026-12-30, and
+                                    # bea.gov / bls.gov answer an occasional transient 403 to a runner's IP; a real, lasting error still fails
+
+
+def get_with_retries(url, ua, tries=5, wait=5, timeout=600):
+    """GET with retries on the statuses above, dropped connections and timeouts (waits of 5, 10, 20, 40 s). The last answer is
+    returned, or the last exception raised. Messages carry the status or exception type only."""
+    exc = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers={'User-Agent': ua}, timeout=timeout)
+            if r.status_code not in RETRY_STATUS and r.status_code < 500:
+                return r
+            err = f'HTTP {r.status_code}'
+        except (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError) as e:
+            r, exc, err = None, e, type(e).__name__
+        if i == tries - 1:
+            if r is None:
+                raise exc
+            return r
+        print(f'download of {url.split("?")[0]} failed ({err}); retry {i + 1} of {tries - 1} in {wait * 2 ** i} s')
+        time.sleep(wait * 2 ** i)
+
+
 def fetch(url, name, ua, force=False):
     """Download url to data/raw/<today>_<name> unless today's copy exists; return the path."""
     RAW.mkdir(parents=True, exist_ok=True)
     path = RAW / f'{date.today():%Y%m%d}_{name}'
     if path.exists() and not force:
         return path
-    r = requests.get(url, headers={'User-Agent': ua}, timeout=600)
+    r = get_with_retries(url, ua)
     r.raise_for_status()
     path.write_bytes(r.content)
     return path
